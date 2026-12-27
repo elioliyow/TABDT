@@ -1,3 +1,9 @@
+.env.*
+!.env.example
+!.env.docker
+_backup_before_*/
+guest.json
+
 # Logs
 logs
 *.log

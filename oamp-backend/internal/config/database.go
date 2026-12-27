@@ -1,3 +1,4 @@
+// konfigurasi database untuk OAMP. Ini mengatur koneksi ke database PostgreSQL, menjalankan migrasi skema menggunakan golang-migrate, dan memastikan tabel yang diperlukan ada. Juga menangani pembuatan batch default dan pembaruan sesi permainan yang ada.
 package config
 
 import (

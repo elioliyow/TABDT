@@ -1,3 +1,4 @@
+//tampilan yang akan digunkan untuk menampilkan kartu pemain dalam duel, termasuk nama, level, status, dan waktu yang dicapai.
 import { cn } from "@/lib/utils";
 
 const RANK_COLORS = {

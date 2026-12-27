@@ -1,3 +1,4 @@
+// untuk menangani koneksi WebSocket untuk menampilkan acara secara real-time dalam aplikasi OAMP. Ini mengelola hub klien, menambahkan dan menghapus koneksi, menyiarkan pesan ke semua klien yang terhubung, dan menangani ping/pong untuk menjaga koneksi tetap hidup.
 package websocket
 
 import (

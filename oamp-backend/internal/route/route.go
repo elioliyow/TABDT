@@ -1,3 +1,4 @@
+// untuk mendefinisikan rute API untuk aplikasi OAMP. Ini mengatur middleware, CORS, dan grup rute untuk berbagai endpoint, termasuk autentikasi, manajemen peserta, papan peringkat, ekspor data, turnamen, dan sinkronisasi cloud. Juga menangani koneksi WebSocket untuk komunikasi waktu nyata.
 package route
 
 import (
@@ -78,7 +79,6 @@ func SetupRoutes(r *gin.Engine) {
 		api.GET("/users", middleware.AuthRequired(), controller.GetUsers)
 		api.PUT("/users/:id/password", middleware.AuthRequired(), controller.ResetUserPassword)
 
-		
 		api.GET("/auth/me", middleware.AuthRequired(), func(c *gin.Context) {
 			c.JSON(http.StatusOK, gin.H{
 				"user_id":   c.MustGet("user_id"),
@@ -99,6 +99,11 @@ func SetupRoutes(r *gin.Engine) {
 		api.POST("/admin/schools/:id/reset-participants", middleware.AuthRequired(), controller.ResetSchoolParticipants)
 
 		// Participant registration
+		// Stasiun game (desktop + Face Recognition): cari nama & buat peserta umum.
+		// Dilindungi X-Station-Key bila STATION_API_KEY diset.
+		api.GET("/participants/search", middleware.ValidateStationKey(), controller.SearchParticipants)
+		api.POST("/participants/guest", middleware.ValidateStationKey(), controller.CreateGuestParticipant)
+
 		api.POST("/participants", middleware.OptionalAuth(), controller.RegisterParticipant)
 		api.GET("/participants", middleware.OptionalAuth(), controller.GetParticipants)
 		api.GET("/participants/stats", middleware.OptionalAuth(), controller.GetParticipantsWithScores)

@@ -1,3 +1,4 @@
+// untuk mendefinisikan struktur data yang digunakan untuk permintaan dan respons autentikasi dalam aplikasi OAMP. Ini mencakup permintaan pendaftaran, login, reset kata sandi, pembaruan profil, dan perubahan kata sandi, serta respons autentikasi yang berisi token dan informasi pengguna.
 package dto
 
 type RegisterRequest struct {

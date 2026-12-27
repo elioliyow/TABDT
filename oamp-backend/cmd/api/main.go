@@ -1,3 +1,4 @@
+// program utama untuk menjalankan server API OAMP. Ini mengatur koneksi database, memulai engine sinkronisasi cloud (jika diaktifkan), dan menangani sinyal untuk shutdown server dengan aman.
 package main
 
 import (

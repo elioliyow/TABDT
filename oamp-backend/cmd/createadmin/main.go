@@ -1,3 +1,4 @@
+// program untuk membuat akun admin baru. Ini memeriksa apakah username sudah ada, membuat hash password menggunakan bcrypt, dan menyimpan akun admin ke database.
 package main
 
 import (

@@ -1,0 +1,9 @@
+
+.env
+.env.*
+!.env.example
+!.env.docker
+_backup_before_*/
+oamp-backend-backup/
+node_modules/
+dist/

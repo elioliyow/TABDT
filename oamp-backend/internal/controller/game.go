@@ -174,5 +174,19 @@ func GetParticipantByUID(c *gin.Context) {
 		response.Error(c, http.StatusNotFound, "Participant not found")
 		return
 	}
-	response.OKWithMessage(c, "Participant found", participant)
+	// Tambahan (aditif): nama sekolah untuk ditampilkan di stasiun game. Field lama tidak berubah.
+	out := participantWithSchool{Participant: participant}
+	if participant.SchoolID != nil {
+		var school model.School
+		if err := config.DB.Select("name").First(&school, *participant.SchoolID).Error; err == nil {
+			out.SchoolName = school.Name
+		}
+	}
+	response.OKWithMessage(c, "Participant found", out)
+}
+
+// participantWithSchool — Participant + school_name (omitempty → peserta umum tidak memuatnya).
+type participantWithSchool struct {
+	model.Participant
+	SchoolName string `json:"school_name,omitempty"`
 }

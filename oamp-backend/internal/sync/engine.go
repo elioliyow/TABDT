@@ -1,3 +1,4 @@
+// sinkronisasi cloud untuk OAMP. Ini mengatur engine sinkronisasi yang secara berkala mengirim data peserta, sesi permainan, dan hasil permainan ke server cloud menggunakan permintaan HTTP POST. Engine ini juga menandai entri yang telah disinkronkan di database lokal.
 package sync
 
 import (
